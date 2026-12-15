@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LUMINA. — Luxury Watches | Lagos • Abuja • London</title>
+<link rel="stylesheet" href="style.css">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
+<!-- I add Playfair cos luxury no complete without serif -->
+</head>
+<body>
+<div class="top-bar">🔥 FREE DELIVERY IN LAGOS THIS WEEK | Use code LUMINA10 for 10% off | 100% Authentic - No Fake Zone</div>
+
+<header class="nav">
+  <div class="logo">LUMINA<span>.</span><small>EST. 2026</small></div>
+  <nav class="links"><a href="#shop">Shop</a><a href="#collections">Collections</a><a href="#reviews">Reviews</a><a href="#about">About</a></nav>
+  <div class="nav-btns">
+    <input id="nav-search" placeholder="Search..." oninput="document.getElementById('search').value=this.value;render()">
+    <button onclick="toggleTheme()">🌙</button>
+    <button onclick="openWishlist()">❤️ <span id="wish-count">0</span></button>
+    <button class="cart-btn" onclick="openCart()">🛒 Cart <span id="count">0</span></button>
+    <button onclick="openLogin()">👤 Login</button>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-left">
+    <span class="pill">✦ NEW DROP — 2026 COLLECTION</span>
+    <h1>Time, <span>Reimagined.</span><br>Luxury On<br>Your Wrist.</h1>
+    <p>Rolex, Patek Philippe, Cartier, Audemars Piguet. Handpicked, verified, delivered to your door in Lagos. No fake, no story.</p>
+    <div class="hero-btns"><button class="btn-gold" onclick="scrollToShop()">Shop Now →</button><button class="btn-outline" onclick="openCompare()">Compare Watches</button></div>
+    <div class="hero-stats"><div><strong id="stat-total">12+</strong><small>Watches</small></div><div><strong>4.9★</strong><small>2,341 Reviews</small></div><div><strong>₦0</strong><small>Delivery in Lagos</small></div><div><strong>2 Years</strong><small>Warranty</small></div></div>
+    <div class="trust">✅ Verified Seller &nbsp; ✅ Pay on Delivery in Lagos &nbsp; ✅ 7 Days Return</div>
+  </div>
+  <div class="hero-right">
+    <img src="https://images.unsplash.com/photo-1523170335258-f5ed11844a49?w=800" id="hero-img">
+    <div class="hero-card"><strong id="hero-name">Rolex Datejust Gold</strong><span id="hero-price">₦2,850,000</span><button onclick="addToCart('Rolex Datejust Gold')">Add to Cart</button></div>
+    <div class="hero-thumbs">
+      <img onclick="changeHero(0)" src="https://images.unsplash.com/photo-1523170335258-f5ed11844a49?w=200">
+      <img onclick="changeHero(1)" src="https://images.unsplash.com/photo-1547996160-81dfa63595aa?w=200">
+      <img onclick="changeHero(2)" src="https://images.unsplash.com/photo-1524592094714-0f0654e20314?w=200">
+      <img onclick="changeHero(3)" src="https://images.unsplash.com/photo-1539874754764-5a96559165b0?w=200">
+    </div>
+  </div>
+</section>
+
+<section class="marquee">ROLEX • PATEK PHILIPPE • CARTIER • AUDEMARS PIGUET • OMEGA • VACHERON • LUMINA •</section>
+
+<section id="collections" class="collections">
+  <h2>Shop by Collection</h2>
+  <div class="coll-grid">
+    <div class="coll" onclick="setFilter('Rolex',null);scrollToShop()"><img src="https://images.unsplash.com/photo-1547996160-81dfa63595aa?w=500"><h3>Rolex</h3><p>6 watches • From ₦2.8m</p></div>
+    <div class="coll" onclick="setFilter('Patek',null);scrollToShop()"><img src="https://images.unsplash.com/photo-1524592094714-0f0654e20314?w=500"><h3>Patek Philippe</h3><p>4 watches • From ₦9.8m</p></div>
+    <div class="coll" onclick="setFilter('Cartier',null);scrollToShop()"><img src="https://images.unsplash.com/photo-1539874754764-5a96559165b0?w=500"><h3>Cartier</h3><p>5 watches • From ₦4.1m</p></div>
+    <div class="coll" onclick="setFilter('Audemars',null);scrollToShop()"><img src="https://images.unsplash.com/photo-1614164185128-e4ec99c436d7?w=500"><h3>Audemars Piguet</h3><p>3 watches • From ₦7.2m</p></div>
+  </div>
+</section>
+
+<section id="shop" class="shop">
+  <div class="shop-head"><h2>All Watches <span id="result-count"></span></h2><p>Filter, search, sort — everything dey work.</p></div>
+  <input id="search" placeholder="Search watches... e.g. Rolex, Gold, Chrono, Black" oninput="render()">
+  <div class="controls">
+    <button class="active" onclick="setFilter('All',this)">All</button>
+    <button onclick="setFilter('Rolex',this)">Rolex</button>
+    <button onclick="setFilter('Patek',this)">Patek</button>
+    <button onclick="setFilter('Cartier',this)">Cartier</button>
+    <button onclick="setFilter('Audemars',this)">Audemars</button>
+    <button onclick="setFilter('Omega',this)">Omega</button>
+    <select id="sort" onchange="render()"><option value="featured">Featured</option><option value="low">Price: Low to High</option><option value="high">Price: High to Low</option><option value="name">Name A-Z</option><option value="rating">Top Rated</option></select>
+    <select id="price-filter" onchange="render()"><option value="all">All Prices</option><option value="under5">Under ₦5m</option><option value="5to10">₦5m - ₦10m</option><option value="above10">Above ₦10m</option></select>
+    <select id="currency" onchange="render()"><option value="NGN">₦ Naira</option><option value="USD">$ Dollar</option><option value="GBP">£ Pounds</option></select>
+  </div>
+  <div class="grid" id="grid"></div>
+  <div id="empty" style="display:none;text-align:center;padding:40px"><h3>No watch found 😭</h3><p>Try another search or filter.</p><button class="btn-gold" onclick="resetFilters()">Reset Filters</button></div>
+</section>
+
+<section class="features">
+  <div><h3>🚚 Fast Delivery</h3><p>Lagos same-day, Abuja 2 days, Nationwide 3-5 days. Insured.</p></div>
+  <div><h3>🛡️ 100% Authentic</h3><p>Every watch checked, serial verified. Certificate included.</p></div>
+  <div><h3>💳 Pay on Delivery</h3><p>Lagos only. Or transfer, card, or installment. Your choice.</p></div>
+  <div><h3>🔁 7 Days Return</h3><p>You do not like? Return It. No stress, No question.</p></div>
+</section>
+
+<section id="reviews" class="reviews">
+  <h2>What Lagos Says About Us</h2>
+  <div class="review-grid">
+    <div class="review"><p>"I bought Rolex for my wedding. Original, clean, delivery come same day for Lekki. LUMINA it is real."</p><strong>— Tunde, Lekki ⭐⭐⭐⭐⭐</strong></div>
+    <div class="review"><p>"I was afraid that it was a scam at first. I paid on delivery, checked the watch, and it is original. I have recommended it to 3 friends."</p><strong>— Amara, Surulere ⭐⭐⭐⭐⭐</strong></div>
+    <div class="review"><p>"Customer service reply fast on WhatsApp. Even help me choose watch that fit my budget."</p><strong>— Musa, Ikeja ⭐⭐⭐⭐⭐</strong></div>
+  </div>
+  <form id="review-form"><input id="review-name" placeholder="Your name" required><input id="review-text" placeholder="Write your review..." required><button>Post Review</button></form>
+  <div id="user-reviews"></div>
+</section>
+
+<section class="newsletter">
+  <h2>Get 10% Off Your First Watch</h2><p>Join 5,000+ luxury lovers. No spam, only drops.</p>
+  <form id="news-form"><input id="news-email" placeholder="Your email..." required><button>Claim 10% Off</button></form>
+  <small id="news-msg"></small>
+</section>
+
+<section id="about" class="about"><h2>About LUMINA.</h2><p>Started in Surulere, Lagos. We believe luxury is not  only for rich people abroad. It is for you too. Every watch we sell, we have checked it well. Webuild trust, one customer at a time.</p><p><strong>Owner:</strong> Hafiz — Curator & Founder | <strong>Location:</strong> Surulere, Lagos | <strong>WhatsApp:</strong> +2348110875054</p></section>
+
+<footer><p>LUMINA. © 2026 — Handcoded in Lagos. HTML/CSS/JS. No framework.</p><p id="footer-stats"></p></footer>
+
+<div class="cart-float" onclick="openCart()">🛒 View Cart — <span id="totalMini">₦0</span> • <span id="count2">0</span> items</div>
+
+<!-- CART MODAL -->
+<div class="modal" id="cart-modal"><div class="modal-box">
+  <h2>Your Cart 🛒</h2><div id="cartItems"></div>
+  <input id="coupon" placeholder="Coupon code? Try LUMINA10"><button onclick="applyCoupon()">Apply</button><small id="coupon-msg"></small>
+  <div class="total"><span>Subtotal</span><span id="subtotal">₦0</span></div>
+  <div class="total"><span>Discount</span><span id="discount">₦0</span></div>
+  <div class="total"><span>Delivery</span><span id="delivery">₦0</span></div>
+  <div class="total big"><span>Total</span><span id="total">₦0</span></div>
+  <select id="delivery-area"><option value="Lagos">Lagos - Free</option><option value="Abuja">Abuja - ₦15,000</option><option value="Other">Other States - ₦25,000</option></select>
+  <button class="checkout" onclick="checkout()">Checkout on WhatsApp →</button>
+  <button onclick="clearCart()" style="width:100%;margin-top:8px;padding:10px;background:#ffebee;color:red;border:none;border-radius:12px;cursor:pointer">Clear Cart</button>
+  <button onclick="closeCart()" class="close">Close</button>
+</div></div>
+
+<!-- PRODUCT MODAL -->
+<div class="modal" id="product-modal"><div class="modal-box"><img id="p-img" style="width:100%;border-radius:14px;height:220px;object-fit:cover"><h2 id="p-name"></h2><p id="p-desc"></p><p id="p-specs" style="color:#888;font-size:13px"></p><div style="display:flex;justify-content:space-between;align-items:center"><strong id="p-price" style="color:#d4af37;font-size:22px"></strong><span id="p-rating"></span></div><div style="display:flex;gap:8px;margin-top:14px"><button class="checkout" onclick="addCurrentToCart()">Add to Cart</button><button onclick="addCurrentToWishlist()" style="padding:12px;border-radius:12px;border:1px solid #555;background:transparent;color:inherit;cursor:pointer">❤️ Wishlist</button></div><button onclick="closeProduct()" class="close">Close</button></div></div>
+
+<!-- WISHLIST MODAL -->
+<div class="modal" id="wish-modal"><div class="modal-box"><h2>Your Wishlist ❤️</h2><div id="wishItems"></div><button onclick="closeWishlist()" class="close">Close</button></div></div>
+
+<!-- LOGIN MODAL -->
+<div class="modal" id="login-modal"><div class="modal-box"><h2>Welcome Back</h2><input id="login-name" placeholder="Your name"><input id="login-email" placeholder="Email"><button class="checkout" onclick="doLogin()">Login / Create Account</button><small>Demo only — saves locally, no server.</small><button onclick="closeLogin()" class="close">Close</button></div></div>
+
+<!-- COMPARE MODAL -->
+<div class="modal" id="compare-modal"><div class="modal-box" style="width:min(700px,100%)"><h2>Compare Watches</h2><div style="display:flex;gap:10px"><select id="cmp1"></select><select id="cmp2"></select><button onclick="doCompare()">Compare</button></div><div id="compare-result" style="margin-top:14px"></div><button onclick="closeCompare()" class="close">Close</button></div></div>
+
+<script src="script.js"></script>
+</body>
+</html>
